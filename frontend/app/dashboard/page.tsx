@@ -335,8 +335,6 @@ export default function DashboardPage() {
 
 	return (
 		<div className="min-h-screen bg-zinc-50 font-sans">
-			<style>{`@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap'); * { font-family: 'DM Sans', sans-serif; } h1, h2, .syne { font-family: 'Syne', sans-serif; }`}</style>
-
 			<header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/90 backdrop-blur-md">
 				<div className="flex items-center justify-between px-5 py-3.5 max-w-screen-xl mx-auto">
 					<Link
@@ -348,7 +346,7 @@ export default function DashboardPage() {
 					</Link>
 					<div className="flex items-center gap-2">
 						<Activity className="h-4 w-4 text-zinc-800" />
-						<span className="syne font-semibold text-sm text-zinc-800 tracking-wide">
+						<span className="font-semibold text-sm text-zinc-800 tracking-wide">
 							Public Health Dashboard
 						</span>
 					</div>
@@ -358,7 +356,7 @@ export default function DashboardPage() {
 
 			<main className="mx-auto max-w-screen-xl px-4 py-8 md:px-6">
 				<div className="mb-8">
-					<h1 className="syne text-3xl font-bold text-zinc-900 mb-1">
+					<h1 className="text-3xl font-bold text-zinc-900 mb-1">
 						District Health Overview
 					</h1>
 					<p className="text-sm text-zinc-500 max-w-2xl leading-relaxed">

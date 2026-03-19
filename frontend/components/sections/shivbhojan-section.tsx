@@ -6,32 +6,32 @@ const features = [
 	{
 		title: 'Balanced Nutrition',
 		description: 'Health',
-		image: '',
+		image: 'https://www.shutterstock.com/image-photo/healthy-food-pie-chart-isolated-600nw-1675475479.jpg',
 	},
 	{
 		title: 'Rice & Roti',
 		description: 'Staples',
-		image: '',
+		image: 'https://img.freepik.com/premium-photo/indian-flatbread-chapati-roti-with-cooked-plain-rice-selective-focus_466689-6242.jpg',
 	},
 	{
 		title: 'Dal & Vegetables',
 		description: 'Protein',
-		image: '',
+		image: 'https://media.istockphoto.com/id/1130228942/photo/indian-dal-traditional-indian-soup-lentils-indian-dhal-spicy-curry-in-bowl-spices-herbs.jpg?s=612x612&w=0&k=20&c=ciPGZR4hkLeUL-nRxY4iAh539zYLgUkNz82GG_nJG5A=',
 	},
 	{
-		title: 'Clean Kitchens',
+		title: 'Homely Food',
 		description: 'Hygiene',
-		image: '',
+		image: 'https://thumbs.dreamstime.com/b/south-indian-food-8175393.jpg',
 	},
 	{
 		title: 'Affordable Price',
-		description: 'Rs. 10 Only',
-		image: '',
+		description: '',
+		image: 'https://media.istockphoto.com/id/515050673/photo/india-ten-rupees-coin.jpg?s=612x612&w=0&k=20&c=rFpSbWT9KXWLlF9RWL7sSUn2boaBMi87M3_D9cdiM0s=',
 	},
 	{
 		title: 'Government Backed',
 		description: 'Trust',
-		image: '',
+		image: 'https://staticprintenglish.theprint.in/wp-content/uploads/2022/04/ShivBhojan-696x392.jpg',
 	},
 ]
 
