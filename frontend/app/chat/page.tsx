@@ -1,17 +1,15 @@
 'use client'
 
 import React from 'react'
-
 import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, Send, Bot, User, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { BACKEND_URL } from '@/config/config'
-
-
-
+import { useLanguage } from '@/contexts/language-context'
 
 export default function ChatPage() {
+	const { t, language } = useLanguage()
 	const [input, setInput] = useState('')
 	const messagesEndRef = useRef<HTMLDivElement>(null)
 
@@ -37,7 +35,6 @@ export default function ChatPage() {
 		)
 	}, [])
 
-	// Auto-scroll to bottom when new messages arrive
 	useEffect(() => {
 		messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
 	}, [messages])
@@ -57,7 +54,7 @@ export default function ChatPage() {
 		setStatus('loading')
 
 		try {
-			const payload: any = { text }
+			const payload: any = { text, language }
 			if (coords) {
 				payload.lat = coords.lat
 				payload.lon = coords.lon
@@ -88,17 +85,17 @@ export default function ChatPage() {
 						className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
 					>
 						<ArrowLeft className="h-4 w-4" />
-						Back to Home
+						{t('chat.backToHome')}
 					</Link>
 					<div className="flex items-center gap-2">
 						<div className="h-8 w-8 rounded-full bg-foreground flex items-center justify-center">
 							<Bot className="h-4 w-4 text-background" />
 						</div>
 						<span className="font-medium text-foreground">
-							TrawlerAI
+							{t('chat.trawlerAI')}
 						</span>
 					</div>
-					<div className="w-24" /> {/* Spacer for centering */}
+					<div className="w-24" />
 				</div>
 			</header>
 
@@ -112,20 +109,17 @@ export default function ChatPage() {
 								<Bot className="h-8 w-8 text-muted-foreground" />
 							</div>
 							<h1 className="text-2xl font-medium text-foreground mb-2">
-								Welcome to TrawlerAI
+								{t('chat.welcome')}
 							</h1>
 							<p className="text-muted-foreground max-w-md mb-8">
-								I can help you find Shivbhojan centers, answer
-								questions about the scheme, and provide
-								information about affordable meals in
-								Maharashtra.
+								{t('chat.description')}
 							</p>
 							<div className="flex flex-wrap justify-center gap-2">
 								{[
-									'What is Shivbhojan?',
-									'Find nearest center in Mumbai',
-									'What does the thali include?',
-									'Timings of Shivbhojan centers',
+									t('chat.suggestion1'),
+									t('chat.suggestion2'),
+									t('chat.suggestion3'),
+									t('chat.suggestion4'),
 								].map((suggestion) => (
 									<button
 										type="button"
@@ -133,7 +127,7 @@ export default function ChatPage() {
 										onClick={() => {
 											setInput(suggestion)
 										}}
-										className="rounded-full border border-border px-4 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+										className="px-4 py-2 rounded-lg border border-border hover:border-foreground/50 hover:bg-muted transition-colors text-sm text-foreground/80 hover:text-foreground"
 									>
 										{suggestion}
 									</button>
@@ -303,7 +297,7 @@ export default function ChatPage() {
 							type="text"
 							value={input}
 							onChange={(e) => setInput(e.target.value)}
-							placeholder="Ask about Shivbhojan..."
+							placeholder={t('chat.placeholder')}
 							className="flex-1 rounded-full border border-border bg-muted px-5 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20"
 							disabled={isLoading}
 						/>
@@ -317,12 +311,13 @@ export default function ChatPage() {
 							) : (
 								<Send className="h-5 w-5" />
 							)}
-							<span className="sr-only">Send message</span>
+							<span className="sr-only">
+								{t('chat.sendMessage')}
+							</span>
 						</Button>
 					</div>
 					<p className="mt-2 text-center text-xs text-muted-foreground">
-						TrawlerAI can help you find Shivbhojan centers and
-						answer questions about the scheme.
+						{t('chat.hint')}
 					</p>
 				</form>
 			</div>

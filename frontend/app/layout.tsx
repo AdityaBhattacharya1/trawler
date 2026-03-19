@@ -1,10 +1,10 @@
 import React from 'react'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import { LanguageProvider } from '@/contexts/language-context'
-import { LanguageSelectionModal } from '@/components/language-selection-modal'
+import { RootProviders } from '@/components/root-providers'
 import './globals.css'
+
+export const revalidate = 0
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 
@@ -39,11 +39,7 @@ export default function RootLayout({
 	return (
 		<html lang="en">
 			<body className={`${inter.variable} font-sans antialiased`}>
-				<LanguageProvider>
-					<LanguageSelectionModal />
-					{children}
-				</LanguageProvider>
-				<Analytics />
+				<RootProviders>{children}</RootProviders>
 			</body>
 		</html>
 	)

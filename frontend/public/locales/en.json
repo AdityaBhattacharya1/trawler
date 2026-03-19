@@ -47,5 +47,18 @@
 		"english": "English",
 		"hindi": "हिन्दी (Hindi)",
 		"marathi": "मराठी (Marathi)"
+	},
+	"chat": {
+		"backToHome": "Back to Home",
+		"trawlerAI": "TrawlerAI",
+		"welcome": "Welcome to TrawlerAI",
+		"description": "I can help you find Shivbhojan centers, answer questions about the scheme, and provide information about affordable meals in Maharashtra.",
+		"suggestion1": "What is Shivbhojan?",
+		"suggestion2": "Find nearest center in Mumbai",
+		"suggestion3": "What does the thali include?",
+		"suggestion4": "Timings of Shivbhojan centers",
+		"placeholder": "Ask about Shivbhojan...",
+		"hint": "TrawlerAI can help you find Shivbhojan centers and answer questions about the scheme.",
+		"sendMessage": "Send message"
 	}
 }

@@ -15,7 +15,9 @@ interface LanguageContextType {
 	isLoading: boolean
 }
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
+const LanguageContext = createContext<LanguageContextType | undefined>(
+	undefined,
+)
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
 	const [language, setLanguageState] = useState<Language>('en')
@@ -37,15 +39,19 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
 	// Initialize language from localStorage and load translations
 	useEffect(() => {
+		if (typeof window === 'undefined') return
+
 		setIsMounted(true)
-		const savedLanguage = (localStorage.getItem('language') as Language) || 'en'
+		const savedLanguage =
+			(localStorage.getItem('language') as Language) || 'en'
 		setLanguageState(savedLanguage)
 		loadTranslations(savedLanguage).then(() => {
 			setIsLoading(false)
 			setIsInitialized(true)
 		})
 		// Update document lang attribute
-		document.documentElement.lang = savedLanguage === 'hi' ? 'hi' : savedLanguage === 'mr' ? 'mr' : 'en'
+		document.documentElement.lang =
+			savedLanguage === 'hi' ? 'hi' : savedLanguage === 'mr' ? 'mr' : 'en'
 	}, [])
 
 	// Handle language changes
@@ -54,7 +60,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 		if (typeof window !== 'undefined') {
 			localStorage.setItem('language', lang)
 			// Update document lang attribute
-			document.documentElement.lang = lang === 'hi' ? 'hi' : lang === 'mr' ? 'mr' : 'en'
+			document.documentElement.lang =
+				lang === 'hi' ? 'hi' : lang === 'mr' ? 'mr' : 'en'
 		}
 		loadTranslations(lang)
 	}

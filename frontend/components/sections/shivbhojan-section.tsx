@@ -82,15 +82,9 @@ export function ShivbhojanSection() {
 						{t('shivbhojan.nourishing')}
 					</h3>
 					<div className="space-y-4 text-muted-foreground leading-relaxed">
-						<p>
-							{t('shivbhojan.description1')}
-						</p>
-						<p>
-							{t('shivbhojan.description2')}
-						</p>
-						<p>
-							{t('shivbhojan.description3')}
-						</p>
+						<p>{t('shivbhojan.description1')}</p>
+						<p>{t('shivbhojan.description2')}</p>
+						<p>{t('shivbhojan.description3')}</p>
 					</div>
 				</div>
 			</div>
