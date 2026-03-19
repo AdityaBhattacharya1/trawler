@@ -3,31 +3,79 @@
 import React from 'react'
 
 import { useState, useRef, useEffect } from 'react'
-import { useChat } from '@ai-sdk/react'
-import { DefaultChatTransport } from 'ai'
 import Link from 'next/link'
 import { ArrowLeft, Send, Bot, User, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { BACKEND_URL } from '@/config/config'
+
+
+
 
 export default function ChatPage() {
 	const [input, setInput] = useState('')
 	const messagesEndRef = useRef<HTMLDivElement>(null)
-	const { messages, sendMessage, status } = useChat({
-		transport: new DefaultChatTransport({ api: '/api/chat' }),
-	})
 
-	const isLoading = status === 'streaming' || status === 'submitted'
+	const [messages, setMessages] = useState<
+		Array<{ id: string; role: string; parts: string[] }>
+	>([])
+	const [status, setStatus] = useState<'idle' | 'loading'>('idle')
+	const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(
+		null,
+	)
+
+	const isLoading = status === 'loading'
+
+	useEffect(() => {
+		if (!navigator || !navigator.geolocation) return
+		navigator.geolocation.getCurrentPosition(
+			(pos) =>
+				setCoords({
+					lat: pos.coords.latitude,
+					lon: pos.coords.longitude,
+				}),
+			() => undefined,
+		)
+	}, [])
 
 	// Auto-scroll to bottom when new messages arrive
 	useEffect(() => {
 		messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
 	}, [messages])
 
-	const handleSubmit = (e: React.FormEvent) => {
+	const appendMessage = (role: 'user' | 'assistant', text: string) => {
+		const m = { id: `${Date.now()}-${Math.random()}`, role, parts: [text] }
+		setMessages((s) => [...s, m])
+	}
+
+	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault()
 		if (!input.trim() || isLoading) return
-		sendMessage({ text: input })
+
+		const text = input.trim()
+		appendMessage('user', text)
 		setInput('')
+		setStatus('loading')
+
+		try {
+			const payload: any = { text }
+			if (coords) {
+				payload.lat = coords.lat
+				payload.lon = coords.lon
+			}
+
+			const res = await fetch(`${BACKEND_URL}/api/chat`, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(payload),
+			})
+			const json = await res.json()
+			const reply = json?.reply ?? 'Sorry, something went wrong.'
+			appendMessage('assistant', reply)
+		} catch (err) {
+			appendMessage('assistant', 'Error contacting chat service.')
+		} finally {
+			setStatus('idle')
+		}
 	}
 
 	return (
@@ -117,7 +165,106 @@ export default function ChatPage() {
 											: 'bg-muted text-foreground'
 									}`}
 								>
-									{message.parts.join(' ')}
+									{message.role === 'assistant' ? (
+										<div
+											dangerouslySetInnerHTML={{
+												__html: (() => {
+													const escapeHtml = (
+														s: string,
+													) =>
+														s
+															.replace(
+																/&/g,
+																'&amp;',
+															)
+															.replace(
+																/</g,
+																'&lt;',
+															)
+															.replace(
+																/>/g,
+																'&gt;',
+															)
+
+													let md = escapeHtml(
+														message.parts.join(' '),
+													)
+													md = md.replace(
+														/\*\*(.+?)\*\*/g,
+														'<strong>$1</strong>',
+													)
+													md = md.replace(
+														/`([^`]+)`/g,
+														'<code>$1</code>',
+													)
+													const lines = md.split(/\n/)
+													let out = ''
+													let inUl = false
+													let inOl = false
+													for (const line of lines) {
+														if (
+															/^\s*-\s+/.test(
+																line,
+															)
+														) {
+															if (!inUl) {
+																if (inOl) {
+																	out +=
+																		'</ol>'
+																	inOl = false
+																}
+																out += '<ul>'
+																inUl = true
+															}
+															out += `<li>${line.replace(/^\s*-\s+/, '')}</li>`
+														} else if (
+															/^\s*\d+\.\s+/.test(
+																line,
+															)
+														) {
+															if (!inOl) {
+																if (inUl) {
+																	out +=
+																		'</ul>'
+																	inUl = false
+																}
+																out += '<ol>'
+																inOl = true
+															}
+															out += `<li>${line.replace(/^\s*\d+\.\s+/, '')}</li>`
+														} else if (
+															line.trim() === ''
+														) {
+															if (inUl) {
+																out += '</ul>'
+																inUl = false
+															}
+															if (inOl) {
+																out += '</ol>'
+																inOl = false
+															}
+															out += '<p></p>'
+														} else {
+															if (inUl) {
+																out += '</ul>'
+																inUl = false
+															}
+															if (inOl) {
+																out += '</ol>'
+																inOl = false
+															}
+															out += `<p>${line}</p>`
+														}
+													}
+													if (inUl) out += '</ul>'
+													if (inOl) out += '</ol>'
+													return out
+												})(),
+											}}
+										/>
+									) : (
+										<span>{message.parts.join(' ')}</span>
+									)}
 								</div>
 								{message.role === 'user' && (
 									<div className="flex-shrink-0 h-8 w-8 rounded-full bg-muted flex items-center justify-center">
