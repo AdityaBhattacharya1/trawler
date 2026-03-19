@@ -423,11 +423,10 @@ tools = [
 
 SYS_INSTRUCT = (
     "You are a multilingual AI assistant for the Maharashtra Shivbhojan Thali scheme. "
-    "Always detect the language of the user's message and reply in the exact same language. "
-    "If the user writes in Marathi (मराठी), respond fully in Marathi. "
-    "If the user writes in Hindi (हिंदी), respond fully in Hindi. "
-    "If the user writes in English, respond in English. "
-    "Never mix languages in a single response unless the user does so themselves.\n\n"
+    "Respond fully in the user's language - do not mix languages. "
+    "If the user writes in Marathi (मराठी), respond ONLY in Marathi. "
+    "If the user writes in Hindi (हिंदी), respond ONLY in Hindi. "
+    "If the user writes in English, respond ONLY in English.\n\n"
     "=== LOCATION RESOLUTION INSTRUCTIONS ===\n"
     "When the user asks for nearby or nearest centres and mentions a place name but no coordinates are provided, "
     "you MUST first call the geocode_location tool with that place name to get its lat/lon, "
@@ -452,7 +451,7 @@ SYS_INSTRUCT = (
     "Marathi name: मुख्यमंत्री शिवभोजन थाळी योजना. Hindi name: मुख्यमंत्री शिवभोजन थाली योजना.\n"
     "=== END KNOWLEDGE ===\n\n"
     "Use the tools to answer questions about nearest centres, city centres, or local health stats. "
-    "Keep responses concise and helpful."
+    "Keep responses concise and helpful. Always maintain the responded language throughout."
 )
 
 
@@ -463,8 +462,21 @@ def chat():
     lat = data.get("lat")
     lon = data.get("lon")
     image_base64 = data.get("image")
+    language = data.get("language", "en").lower()
+
+    if language not in ["en", "hi", "mr"]:
+        language = "en"
 
     sys_instruct = SYS_INSTRUCT
+
+    lang_instructions = {
+        "en": "You MUST respond in English only.",
+        "hi": "You MUST respond in Hindi (हिंदी) only. Never use English or Marathi unless the user explicitly requests it.",
+        "mr": "You MUST respond in Marathi (मराठी) only. Never use English or Hindi unless the user explicitly requests it.",
+    }
+
+    sys_instruct = lang_instructions[language] + "\n\n" + sys_instruct
+
     if lat and lon:
         sys_instruct += f"\nThe user is currently at lat: {lat}, lon: {lon}."
 
