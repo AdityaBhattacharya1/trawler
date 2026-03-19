@@ -1,0 +1,51 @@
+{
+	"header": {
+		"whatIsShivbhojan": "About",
+		"locations": "Locations",
+		"healthDashboard": "Health Dashboard",
+		"trawlerAI": "TrawlerAI",
+		"findRestaurant": "Find Restaurant"
+	},
+	"hero": {
+		"title": "TRAWLER"
+	},
+	"shivbhojan": {
+		"title": "What is Shivbhojan?",
+		"subtitle": "Maharashtra Government Initiative",
+		"features": {
+			"balancedNutrition": "Balanced Nutrition",
+			"nutritionHealth": "Health",
+			"riceRoti": "Rice & Roti",
+			"staples": "Staples",
+			"dalVegetables": "Dal & Vegetables",
+			"protein": "Protein",
+			"homelyFood": "Homely Food",
+			"hygiene": "Hygiene",
+			"affordablePrice": "Affordable Price",
+			"governmentBacked": "Government Backed",
+			"trust": "Trust"
+		},
+		"nourishing": "Nourishing Maharashtra, One Meal at a Time",
+		"description1": "Shivbhojan Thali is a flagship initiative by the Government of Maharashtra to provide nutritious, hygienic, and affordable meals to every citizen. Launched with the vision of ensuring no one goes hungry, this scheme offers a complete thali meal for just Rs. 10.",
+		"description2": "Each Shivbhojan Thali includes rice, roti, dal, vegetables, and pickle - a wholesome meal that meets daily nutritional requirements. With hundreds of Shivbhojan centers across the state, finding your nearest affordable meal is now easier than ever.",
+		"description3": "The scheme primarily benefits daily wage workers, laborers, students, and economically weaker sections of society. Government-subsidized and quality-controlled, Shivbhojan represents Maharashtra's commitment to food security and"
+	},
+	"map": {
+		"title": "Find Your Nearest Shivbhojan Center",
+		"subtitle": "Search and locate the closest eatery on our interactive map"
+	},
+	"footer": {
+		"copyright": "© 2026 Trawler. All rights reserved.",
+		"aboutUs": "About Us",
+		"contact": "Contact",
+		"privacy": "Privacy Policy",
+		"terms": "Terms of Service"
+	},
+	"languageModal": {
+		"title": "Select Your Language",
+		"subtitle": "Choose your preferred language to continue",
+		"english": "English",
+		"hindi": "हिन्दी (Hindi)",
+		"marathi": "मराठी (Marathi)"
+	}
+}

@@ -3,10 +3,13 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
+import { useLanguage } from '@/contexts/language-context'
+import { LanguageSwitcher } from '@/components/language-switcher'
 
 export function Header() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false)
 	const [isScrolled, setIsScrolled] = useState(false)
+	const { t } = useLanguage()
 
 	useEffect(() => {
 		const handleScroll = () => {
@@ -41,35 +44,36 @@ export function Header() {
 						href="#shivbhojan"
 						className={`text-sm transition-colors ${isScrolled ? 'text-muted-foreground hover:text-foreground' : 'text-white/70 hover:text-white'}`}
 					>
-						What is Shivbhojan
+						{t('header.whatIsShivbhojan')}
 					</Link>
 					<Link
 						href="#locations"
 						className={`text-sm transition-colors ${isScrolled ? 'text-muted-foreground hover:text-foreground' : 'text-white/70 hover:text-white'}`}
 					>
-						Locations
+						{t('header.locations')}
 					</Link>
 					<Link
 						href="/dashboard"
 						className={`text-sm transition-colors ${isScrolled ? 'text-muted-foreground hover:text-foreground' : 'text-white/70 hover:text-white'}`}
 					>
-						Health Dashboard
+						{t('header.healthDashboard')}
 					</Link>
 					<Link
 						href="/chat"
 						className={`text-sm transition-colors ${isScrolled ? 'text-muted-foreground hover:text-foreground' : 'text-white/70 hover:text-white'}`}
 					>
-						TrawlerAI
+						{t('header.trawlerAI')}
 					</Link>
 				</nav>
 
 				{/* CTA */}
 				<div className="hidden items-center gap-6 md:flex">
+					<LanguageSwitcher />
 					<Link
 						href="#locations"
 						className={`px-4 py-2 text-sm font-medium transition-all rounded-full ${isScrolled ? 'bg-foreground text-background hover:opacity-80' : 'bg-white text-foreground hover:bg-white/90'}`}
 					>
-						Find Restaurant
+						{t('header.findRestaurant')}
 					</Link>
 				</div>
 
@@ -93,35 +97,35 @@ export function Header() {
 							className="text-lg text-foreground"
 							onClick={() => setIsMenuOpen(false)}
 						>
-							What is Shivbhojan
+							{t('header.whatIsShivbhojan')}
 						</Link>
 						<Link
 							href="#locations"
 							className="text-lg text-foreground"
 							onClick={() => setIsMenuOpen(false)}
 						>
-							Locations
+							{t('header.locations')}
 						</Link>
 						<Link
 							href="/chat"
 							className="text-lg text-foreground"
 							onClick={() => setIsMenuOpen(false)}
 						>
-							TrawlerAI
+							{t('header.trawlerAI')}
 						</Link>
 						<Link
 							href="/dashboard"
 							className="text-lg text-foreground"
 							onClick={() => setIsMenuOpen(false)}
 						>
-							Health Dashboard
+							{t('header.healthDashboard')}
 						</Link>
 						<Link
 							href="#locations"
 							className="mt-4 bg-foreground px-5 py-3 text-center text-sm font-medium text-background rounded-full"
 							onClick={() => setIsMenuOpen(false)}
 						>
-							Find Restaurant
+							{t('header.findRestaurant')}
 						</Link>
 					</nav>
 				</div>

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { MapPin, Navigation, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import L from 'leaflet'
+import { useLanguage } from '@/contexts/language-context'
 
 // Sample Shivbhojan restaurant locations in Maharashtra
 const restaurants = [
@@ -80,6 +81,7 @@ const restaurants = [
 ]
 
 export function MapSection() {
+	const { t } = useLanguage()
 	const mapRef = useRef<HTMLDivElement>(null)
 	const mapInstanceRef = useRef<L.Map | null>(null)
 	const markersRef = useRef<L.Marker[]>([])
@@ -277,12 +279,10 @@ export function MapSection() {
 			{/* Section Title */}
 			<div className="px-6 py-20 text-center md:px-12 md:py-28 lg:px-20 lg:py-32 lg:pb-12">
 				<h2 className="text-3xl font-medium tracking-tight text-foreground md:text-4xl lg:text-5xl text-balance">
-					Find Your Nearest
-					<br />
-					Shivbhojan Center
+					{t('map.title')}
 				</h2>
 				<p className="mx-auto mt-6 max-w-md text-sm text-muted-foreground">
-					Over 800 centers across Maharashtra
+					{t('map.subtitle')}
 				</p>
 			</div>
 
